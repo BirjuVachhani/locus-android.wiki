@@ -2,7 +2,7 @@
 
 Locus is a life-cycle aware android library for retrieving location updates by writing just a few lines. It uses Google's FusedLocationProviderApi to retrieve location and uses LiveData to notify observers on location updates.
 
-| Current Version 	| 3.0.0-alpha01 	|
+| Current Version 	| 3.0.0-alpha02 	|
 |-----------------	|---------------	|
 | Platform        	| Android       	|
 | Language        	| Kotlin        	|
@@ -49,7 +49,7 @@ allprojects {
 
 ```
 dependencies {
-    implementation 'com.github.BirjuVachhani:locus-android:3.0.0-alpha01'
+    implementation 'com.github.BirjuVachhani:locus-android:3.0.0-alpha02'
 }
 ```
 
