@@ -1,5 +1,3 @@
-# Customizations
-
 ## Default Configuration
 
 ```kotlin
