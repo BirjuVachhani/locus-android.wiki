@@ -11,7 +11,6 @@ Locus is a life-cycle aware android library for retrieving location updates by w
 | Size            	| 49 KB            	|
 
 ## Topics
-.......
 * [Features](#features)
 * [Installation](#Installation)
 * [Usage](#Usage)
