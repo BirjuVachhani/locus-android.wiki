@@ -1,24 +1,20 @@
 # Locus-Android
+
+Locus is a life-cycle aware android library for retrieving location updates by writing just a few lines. It uses Google's FusedLocationProviderApi to retrieve location and uses LiveData to notify observers on location updates.
+
 | Current Version 	| 3.0.0-alpha01 	|
 |-----------------	|---------------	|
 | Platform        	| Android       	|
 | Language        	| Kotlin        	|
 | SDK Level       	| 16+           	|
 | License         	| Apache 2.0    	|
-|                 	|               	|
+| Size            	| 49 KB            	|
 
 ## Topics
-
-* [Introduction](#introduction)
+.......
 * [Features](#features)
-* Installation
-* Usage
-
-### Current Version: 3.0.0-alpha01
-
-## Introduction
-
-Locus is a life-cycle aware android library for retrieving location updates by writing just a few lines. It uses Google's FusedLocationProviderApi to retrieve location and uses LiveData to notify observers on location updates.
+* [Installation](#Installation)
+* [Usage](#Usage)
 
 ## Features
 
@@ -73,51 +69,59 @@ private val locus = Locus(this)
 #### Retrieve Location Only Once
 
 ```kotlin
-geoLocation.getCurrentLocation { location ->
-    Log.e(TAG, "Latitude: ${location.latitude}\tLongitude: ${location.longitude}")
+locus.getCurrentLocation(this) {
+    Log.e(TAG, "Latitude: $latitude\tLongitude: $longitude")
 }
 ```
 
 To handle errors:
 
 ```kotlin
-geoLocation.getCurrentLocation({ location ->
-    Log.e(TAG, "Latitude: ${location.latitude}\tLongitude: ${location.longitude}")
-}, { error ->
-    Log.e(TAG, "Permission Denied: ${error.isPermissionDenied}\tThrowable: ${error.throwable.message}")
-})
+locus.getCurrentLocation(this) {
+    Log.e(TAG, "Latitude: $latitude\tLongitude: $longitude")
+} failure {
+    when {
+        isDenied -> Log.e(TAG, "Permission denied")
+        isPermanentlyDenied -> Log.e(TAG, "Permission is blocked")
+        else -> Log.e(TAG, "something went wrong!")
+    }
+}
 ```
 
 #### Continuous Location
 
 ```kotlin
-geoLocation.listenForLocation { location ->
-    Log.e(TAG, "Latitude: ${location.latitude}\tLongitude: ${location.longitude}")
+locus.listenForLocation(this) {
+    Log.e(TAG, "Latitude: $latitude\tLongitude: $longitude")
 }
 ```
 
 To handle errors:
 
 ```kotlin
-geoLocation.listenForLocation({ location ->
-    Log.e(TAG, "Latitude: ${location.latitude}\tLongitude: ${location.longitude}")
-}, { error ->
-    Log.e(TAG, "Permission Denied: ${error.isPermissionDenied}\tThrowable: ${error.throwable.message}")
-})
+locus.listenForLocation(this) {
+    Log.e(TAG, "Latitude: $latitude\tLongitude: $longitude")
+} failure {
+    when {
+        isDenied -> Log.e(TAG, "Permission denied")
+        isPermanentlyDenied -> Log.e(TAG, "Permission is blocked")
+        else -> Log.e(TAG, "something went wrong!")
+    }
+}
 ```
 
 ### 3. Stop Receiving Location
 
 ```kotlin
-geoLocation.stopTrackingLocation()
+locus.stopTrackingLocation()
 ```
 
 So easy right? That's what we wanted to achieve: a hassle free location retrieval process.
 
-# License
+## License
 
 ```
-   Copyright 2018 BirjuVachhani
+   Copyright  2019 BirjuVachhani
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
