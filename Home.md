@@ -120,7 +120,7 @@ So easy right? That's what we wanted to achieve: a hassle free location retrieva
 ## License
 
 ```
-   Copyright  2019 BirjuVachhani
+   Copyright © 2019 BirjuVachhani
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.

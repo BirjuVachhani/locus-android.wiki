@@ -13,6 +13,8 @@ blockedText = "Location permission is blocked. Please allow permission from sett
 
 ## Configuring Location Request
 
+Here, **request** is provides a lambda block to configure [LocationRequest](https://developers.google.com/android/reference/com/google/android/gms/location/LocationRequest).
+
 ```kotlin
 val locus = Locus(this) {
     request {
