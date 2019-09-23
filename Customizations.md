@@ -16,7 +16,7 @@ blockedText = "Location permission is blocked. Please allow permission from sett
 Here, **request** is provides a lambda block to configure [LocationRequest](https://developers.google.com/android/reference/com/google/android/gms/location/LocationRequest).
 
 ```kotlin
-val locus = Locus(this) {
+Locus.configure {
     request {
         fastestInterval = 1000
         priority = LocationRequest.PRIORITY_HIGH_ACCURACY
@@ -31,7 +31,7 @@ val locus = Locus(this) {
 #### Change Rationale Dialog Text
 
 ```kotlin
-val locus = Locus(this) {
+Locus.configure {
     rationaleText = "This is custom rationale text."
 }
 ```
@@ -39,7 +39,37 @@ val locus = Locus(this) {
 #### Change Permission Blocked Dialog Text
 
 ```kotlin
-val locus = Locus(this) {
+Locus.configure {
     blockedText = "This is custom permission blocked dialog text."
 }
+```
+
+#### Enable/Disable Location Settings Resolution
+
+```kotlin
+Locus.configure {
+    enableBackgroundUpdates = true // default: true
+}
+```
+
+#### Enable/Disable Background location permission for Android Q
+
+```kotlin
+Locus.configure {
+    enableBackgroundUpdates = true // default: false
+}
+```
+
+#### Force user to allow background location permission
+
+```kotlin
+Locus.configure {
+    forceBackgroundUpdates = true // default: false
+}
+```
+
+#### Reset Location Configurations
+
+```kotlin
+Locus.setDefaultConfig()
 ```
